@@ -509,7 +509,7 @@ _jinit_merged_upsampler(j_decompress_ptr cinfo)
      * uninitialized row.
      */
     if (cinfo->scale_num * DCTSIZE > cinfo->scale_denom * 8 &&
-        cinfo->scale_num % 2 == 1)
+        cinfo->min_DCT_scaled_size % 2 == 1)
       upsample->pub.need_context_rows = TRUE;
 #ifdef WITH_SIMD
     if (jsimd_set_h2v2_merged_upsample(cinfo))
